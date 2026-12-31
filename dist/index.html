@@ -173,7 +173,7 @@ body:not([data-mode=faithful]) .faithfulOnly,body[data-mode=faithful] .noVoice,b
 </style>
 <nav><header><div class=actions><button id=help data-icon="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20 M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17v.1">راهنما</button><button class=quiet id=offline data-icon="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5">نسخه آفلاین</button><span class=line></span><span class=badge>پردازش روی دستگاه شما</span></div><div class=brand><div class=logo></div>PULSE</div></header></nav>
 <main><div class=modebar id=modes role=group aria-label="نوع خروجی">
-<button data-mode=faithful class=on>نسخهٔ جدید از اصل آهنگ</button><button data-mode=voice>حذف صدای خواننده</button><button data-mode=remix>ریمیکس با افکت</button><button data-mode=song>بازنوازی ملودی اصلی</button>
+<button data-mode=faithful class=on>نسخهٔ جدید از اصل آهنگ</button><button data-mode=voice>حذف صدای خواننده</button><button data-mode=remix>ریمیکس با افکت</button><button data-mode=song>تنظیم دوبارهٔ ملودی</button>
 </div>
 <input type=file hidden id=file accept="audio/*,.flac,.m4a,.wav,.mp3,.ogg">
 <div class="panel hero" id=hero><div class=intro><h1 id=heading>استودیو ریمیکس</h1><p id=introText>آهنگت رو اینجا بکش و رها کن یا از دستگاهت انتخاب کن.</p><button class=primary id=pick data-icon="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5">انتخاب آهنگ</button><button id=test class=quiet>تست با مترونوم</button><small dir=ltr>MP3 · WAV · FLAC · M4A · OGG</small></div><div class=disc><div class=label><div class=dot></div></div></div></div>
@@ -192,10 +192,12 @@ body:not([data-mode=faithful]) .faithfulOnly,body[data-mode=faithful] .noVoice,b
 <div class="row wrap"><p id=sourceSpan></p><button id=alternate hidden>انتخاب بخش دیگری از همین ضبط</button></div><p id=editNote></p><div id=listenCuts></div>
 </section>
 <section class="panel newOnly" id=songOptions>
-<div class="row wrap"><h2>بازنوازی با ساز مجازی</h2><div class="actions wrap">
+<div class="row wrap"><h2>تنظیم با ساز مجازی</h2><div class="actions wrap">
 <select id=seconds aria-label="زمان آهنگ"><option value=0 selected>خودکار • ۳ تا ۵ دقیقه</option><option value=180>۳ دقیقه</option><option value=240>۴ دقیقه</option><option value=300>۵ دقیقه</option></select>
 <button class=primary id=another>↻ ساخت نسخهٔ تازه</button></div></div>
-<p>پالس صداهای غالب را از روی فایل دنبال می‌کند و با ساز مجازی بازمی‌نوازد. در اجرای چندصدایی ممکن است سازها با هم ترکیب شوند. برای بلندتر شدن قطعه، بخش‌ها با تغییر رنگ صدا دوباره اجرا می‌شوند.</p>
+<p><label>نوع اجرا <select id=arrangement><option value=pulse>ترنس ملودیک • پرضرب</option><option value=air>هاوس ملودیک • نرم</option><option value=classic>بازنوازی طیفی قبلی</option></select></label></p>
+<p id=danceHelp>برای قطعات بی‌کلام با ضرب منظم ۴/۴. ملودی و بیس از فایل استخراج می‌شوند و سازها، درام، میان‌پرده و اوج دوباره تنظیم می‌شوند. آواز بازسازی نمی‌شود. در قطعات شلوغ احتمال خطای نت وجود دارد.</p>
+<p id=classicHelp hidden>پالس صداهای غالب را از روی فایل دنبال می‌کند و با ساز مجازی بازمی‌نوازد. در اجرای چندصدایی ممکن است سازها با هم ترکیب شوند. برای بلندتر شدن قطعه، بخش‌ها با تغییر رنگ صدا دوباره اجرا می‌شوند.</p>
 <div class=sliders>
 <label><span class=row>جزئیات سازها و ضرب <output id=rhythmVal>80%</output></span><input id=blend type=range min=0 max=100 value=80></label>
 <label><span class=row>برجستگی ملودی <output id=leadVal>78%</output></span><input id=leadLevel type=range min=0 max=100 value=78></label>
@@ -217,7 +219,7 @@ body:not([data-mode=faithful]) .faithfulOnly,body[data-mode=faithful] .noVoice,b
 <details class=oldOnly><summary>افکت‌ها و تنظیمات پیشرفته</summary><div class=sliders id=more></div><p>تغییر سرعت مثل صفحهٔ گرامافون، زیر و بمی صدا را هم تغییر می‌دهد.</p></details>
 <details class=noVoice><summary>ساخت الگوی درام و تنظیم ضرب</summary><p>کیک، اسنیر و های‌هت از بالا به پایین • از چپ به راست</p><label>الگوی ریتم <select id=meter><option value=4>۴/۴ • ۱۶ گام</option><option value=6>۶/۸ • ۱۲ گام</option></select></label><br><br><div id=grid></div><br><div class="actions wrap">تمپو <input type=number id=bpm min=40 max=240 step=.1 value=120><button id=tap>با ضرب بزن</button>جابجایی (ms)<input type=number id=offset min=-1000 max=1000 value=0></div></details>
 <details><summary>برش ورودی</summary><p class=newOnly>بازهٔ انتخابی منبع ملودی و ریتم بازنوازی است.</p><div class="actions wrap">شروع (ثانیه)<input id=start type=number value=0 min=0 step=.01>پایان<input id=end type=number min=0 step=.01><button id=hook>پرانرژی‌ترین ۱۶ ضرب</button><button id=all>کل آهنگ</button></div></details></section></main>
-<dialog id=guide><h2>راهنمای پالس</h2><ol><li>برای شنیدن همان ضبط، «نسخهٔ جدید از اصل آهنگ» را انتخاب کن. تنظیم بلندی صدا فقط یک ضریب یکسان به هر دو کانال می‌دهد و حداکثر ۳ دسی‌بل صدا را بالا می‌برد. برای حفظ سطح اصلی، تیک آن را بردار. دکمه‌های اتصال از دو ثانیه قبل از هر ویرایش پخش می‌کنند.</li><li>در حالت «بازنوازی ملودی اصلی»، یک کلیپ انتخاب کن. برای ساخت قطعه‌ای متفاوت روی «ساخت نسخهٔ تازه» بزن. شمارهٔ نسخه و تنظیمات یکسان، خروجی تکرارپذیر می‌دهند.</li><li>حذف صدای خواننده با کاهش صدای مرکزی استریو انجام می‌شود و جداسازی کامل تضمین نمی‌شود.</li><li>فایل صوتی را انتخاب کن. آهنگ در مرورگرت می‌ماند. برای فایل‌های طولانی از کامپیوتر استفاده کن.</li><li>با انتخاب سبک، ریمیکس خودکار ساخته می‌شود. روی موج کلیک کن و با کلید فاصله پخش را کنترل کن.</li><li>تمپو و گام تخمینی‌اند. اگر درام هماهنگ نبود، چند بار هم‌زمان با ضرب روی «با ضرب بزن» بزن و جابجایی را تنظیم کن. برای آهنگ شش‌وهشت، در بخش درام الگوی ۶/۸ را انتخاب کن. تمپو در این حالت تعداد ضرب‌های اصلی در دقیقه است و هر ضرب به سه قسمت تقسیم می‌شود.</li><li>برش برحسب زمان آهنگ اصلی است. تکرار فقط برای شنیدن است. خروجی همان محدوده را یک بار ذخیره می‌کند.</li><li>ذخیره تنظیمات، سبک و افکت‌ها و الگو را در همین مرورگر نگه می‌دارد. برای استفاده بدون اینترنت، نسخه آفلاین را ذخیره کن.</li></ol><button class=primary onclick="this.parentNode.close()">فهمیدم</button><p dir=ltr>MP3 via <a href="https://lame.sourceforge.net/">LAME</a> / <a href="https://github.com/zhuker/lamejs">lamejs 1.2.1 · LGPL-3.0</a></p></dialog>
+<dialog id=guide><h2>راهنمای پالس</h2><ol><li>برای شنیدن همان ضبط، «نسخهٔ جدید از اصل آهنگ» را انتخاب کن. تنظیم بلندی صدا فقط یک ضریب یکسان به هر دو کانال می‌دهد و حداکثر ۳ دسی‌بل صدا را بالا می‌برد. برای حفظ سطح اصلی، تیک آن را بردار. دکمه‌های اتصال از دو ثانیه قبل از هر ویرایش پخش می‌کنند.</li><li>در حالت «تنظیم دوبارهٔ ملودی»، یک کلیپ انتخاب کن. برای ساخت قطعه‌ای متفاوت روی «ساخت نسخهٔ تازه» بزن. شمارهٔ نسخه و تنظیمات یکسان، خروجی تکرارپذیر می‌دهند.</li><li>حذف صدای خواننده با کاهش صدای مرکزی استریو انجام می‌شود و جداسازی کامل تضمین نمی‌شود.</li><li>فایل صوتی را انتخاب کن. آهنگ در مرورگرت می‌ماند. برای فایل‌های طولانی از کامپیوتر استفاده کن.</li><li>با انتخاب سبک، ریمیکس خودکار ساخته می‌شود. روی موج کلیک کن و با کلید فاصله پخش را کنترل کن.</li><li>تمپو و گام تخمینی‌اند. اگر درام هماهنگ نبود، چند بار هم‌زمان با ضرب روی «با ضرب بزن» بزن و جابجایی را تنظیم کن. برای آهنگ شش‌وهشت، در بخش درام الگوی ۶/۸ را انتخاب کن. تمپو در این حالت تعداد ضرب‌های اصلی در دقیقه است و هر ضرب به سه قسمت تقسیم می‌شود.</li><li>برش برحسب زمان آهنگ اصلی است. تکرار فقط برای شنیدن است. خروجی همان محدوده را یک بار ذخیره می‌کند.</li><li>ذخیره تنظیمات، سبک و افکت‌ها و الگو را در همین مرورگر نگه می‌دارد. برای استفاده بدون اینترنت، نسخه آفلاین را ذخیره کن.</li></ol><button class=primary onclick="this.parentNode.close()">فهمیدم</button><p dir=ltr>MP3 via <a href="https://lame.sourceforge.net/">LAME</a> / <a href="https://github.com/zhuker/lamejs">lamejs 1.2.1 · LGPL-3.0</a></p></dialog>
 <script id="lame-code" type="text/plain">function lamejs(){function X(c){return new Int32Array(c)}function K(c){return new Float32Array(c)}function ca(c){if(1==c.length)return K(c[0]);var k=c[0];c=c.slice(1);for(var n=[],u=0;u<k;u++)n.push(ca(c));return n}function Ia(c){if(1==c.length)return X(c[0]);var k=c[0];c=c.slice(1);for(var n=[],u=0;u<k;u++)n.push(Ia(c));return n}function dc(c){if(1==c.length)return new Int16Array(c[0]);var k=c[0];c=c.slice(1);for(var n=[],u=0;u<k;u++)n.push(dc(c));return n}function Ob(c){if(1==c.length)return Array(c[0]);
 var k=c[0];c=c.slice(1);for(var n=[],u=0;u<k;u++)n.push(Ob(c));return n}function ra(c){this.ordinal=c}function G(c){this.ordinal=c}function la(c){this.ordinal=function(){return c}}function mc(){this.getLameVersion=function(){return"3.98.4"};this.getLameShortVersion=function(){return"3.98.4"};this.getLameVeryShortVersion=function(){return"LAME3.98r"};this.getPsyVersion=function(){return"0.93"};this.getLameUrl=function(){return"http://www.mp3dev.org/"};this.getLameOsBitness=function(){return"32bits"}}
 function Y(){function c(f,b,c,a,m,k){for(;0!=m--;)c[a]=1E-10+f[b+0]*k[0]-c[a-1]*k[1]+f[b-1]*k[2]-c[a-2]*k[3]+f[b-2]*k[4]-c[a-3]*k[5]+f[b-3]*k[6]-c[a-4]*k[7]+f[b-4]*k[8]-c[a-5]*k[9]+f[b-5]*k[10]-c[a-6]*k[11]+f[b-6]*k[12]-c[a-7]*k[13]+f[b-7]*k[14]-c[a-8]*k[15]+f[b-8]*k[16]-c[a-9]*k[17]+f[b-9]*k[18]-c[a-10]*k[19]+f[b-10]*k[20],++a,++b}function k(f,b,c,a,m,k){for(;0!=m--;)c[a]=f[b+0]*k[0]-c[a-1]*k[1]+f[b-1]*k[2]-c[a-2]*k[3]+f[b-2]*k[4],++a,++b}function n(f){return f*f}var V=Y.RMS_WINDOW_TIME_NUMERATOR,
@@ -529,7 +531,7 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
 <script>
 function engine(){
 let attacks=[],analysisProfile
-let data,R,env,phase,vol,gridMap,detected,flux
+let tuning=0,data,R,env,phase,vol,gridMap,detected,flux
 function pitch(){
  // Windowed FFT over the most audible frames of successive time spans.
  const N=8192, real=new Float64Array(N),im=new Float64Array(N),pow=new Float64Array(N/2),peaks=[]
@@ -566,7 +568,7 @@ function pitch(){
  }
  let x=0,y=0,ch=new Float64Array(12)
  for(let [p,v] of peaks){x+=v*Math.cos(2*Math.PI*p);y+=v*Math.sin(2*Math.PI*p)}
- let shift=Math.atan2(y,x)/(2*Math.PI)
+ let shift=tuning=Math.atan2(y,x)/(2*Math.PI)
  for(let [p,v] of peaks){let n=Math.round(p-shift);ch[n%12]+=v*(1-Math.abs(p-shift-n))}
  let mean=ch.reduce((s,v)=>s+v)/12,results=[]
  if(active<3||ch.filter(v=>v>Math.max(...ch)*.18).length<3||peaks.length<active*.6)return {key:'—',alt:'—'}
@@ -576,7 +578,24 @@ function pitch(){
  results.sort((a,b)=>b[0]-a[0])
  return {key:results[0][0]>.53?results[0][1]:'—',alt:results[1][0]>.48&&results[0][0]-results[1][0]<.16?results[1][1]:'—'}
 }
+// Verify long, fixed dance grids against a whole-track modulation spectrum.
+function danceClock(e,on,air,hop){
+ if(e.length*hop<32)return
+ const size=2**Math.ceil(Math.log2(Math.min(48000,e.length)*4))
+ let {re,im,fft}=transform(size),score=new Float64Array(size),scale=60/(size*hop)
+ for(let x of [e,on,air]){
+  re.fill(0);im.fill(0);re.set(x.subarray(0,48000));fft(-1)
+  for(let i=1;i<530/scale;i++)score[i]+=Math.hypot(re[i],im[i])/(re[0]+1e-10)
+ }
+ let best=0,k=0
+ for(let i=Math.ceil(95/scale);i<158/scale;i++){
+  let a=score[i]+.55*score[2*i]+.22*score[4*i]
+  if(a>best){best=a;k=i}
+ }
+ if(best>.19&&score[k]>.095&&score[2*k]>.045)return k*scale
+}
 function analyse(){
+ tuning=0
  let h=Math.round(R/100),hop=h/R,L=data[0].length,n=Math.ceil(L/h),e=env=new Float32Array(n),on=new Float32Array(n),bassFlux=new Float32Array(n),airFlux=new Float32Array(n),sum=0,peak=0,bassPower=0,airPower=0
  for(let a of data){
  let low=0,mid=0,b=0,m=0,u=0
@@ -660,6 +679,13 @@ function analyse(){
  let variable=windows.some(w=>Math.abs(w.period/lead.period-1)>.04&&w.score>.55&&Math.abs(w.period/lead.period-.5)>.035&&Math.abs(w.period/lead.period-2)>.06)
  phase=lead.angle*lead.period*hop
  detected=60/(hop*lead.period)
+ const pulse=danceClock(e,on,airFlux,hop)
+ if(pulse&&!weak&&(variable||Math.abs(pulse-detected)<2)){
+  detected=pulse
+  let bin=new Float32Array(48)
+  for(let j=0;j<n;j++)bin[Math.round(j*hop*pulse*.8)%48]+=on[j]
+  phase=bin.indexOf(Math.max(...bin))*60/(48*pulse)
+ }
  gridMap=weak?[]:windows.map(w=>({start:w.start,tempo:60/(hop*w.period),phase:w.angle*w.period*hop}))
  analysisProfile=profile(weak,variable,detected,bassPower,airPower,sum)
  const {marks,...genre}=analysisProfile
@@ -706,7 +732,166 @@ function transform(size){
 }
 // Track the actual spectral ridges in each input frame. New oscillators
 // interpolate pitch and level between frames, with no PCM copied to output.
+// Read sixteenth-note peaks and a slower bass line directly from the selection.
+function danceScore(m){
+ const bpm=Math.abs(m.tempo-detected)<.06?detected:m.tempo,step=R*15/bpm
+ const size=4096,{re,im,fft}=transform(size),a=data[0],b=data[1]||a
+ const win=Float32Array.from(re,(_,i)=>.5-.5*Math.cos(i*2*Math.PI/size))
+ const stride=Math.max(1,Math.round(R/24000)),hz=R/stride/size
+ const start=Math.round(m.from*R),end=Math.min(a.length,Math.round(m.to*R))
+ let offset=phase+(m.shift||0)-m.from
+ offset-=Math.round(offset*bpm/60)*60/bpm
+ if(start===0&&env[0]>vol*.18&&!m.shift)offset=0
+ const count=Math.max(1,Math.min(256,Math.floor((end-start)/step/16+.04)))
+ let notes=[],roots=[],lines=[],mag=new Float32Array(size/2),max=0
+ for(let k=0;k<count*16;k++){
+  let mid=start+Math.round(offset*R+(k+.5)*step)
+  for(let j=0;j<size;j++){
+   let i=mid+(j-size/2)*stride
+   re[j]=i>=start&&i<end?(Math.abs(a[i]+b[i])<1e-7?a[i]:(a[i]+b[i])*.5)*win[j]:0;im[j]=0
+  }
+  fft(-1)
+  for(let j=0;j<Math.min(size/2,1700/hz+2);j++)mag[j]=Math.hypot(re[j],im[j])
+  let lead=0,power=0,group=k>>3
+  if(k%8===0){roots.push(new Float32Array(12));lines.push(new Float32Array(100))}
+  for(let j=2;j<1600/hz&&j<mag.length-1;j++){
+   let v=mag[j],l=mag[j-1],r=mag[j+1]
+   if(v<=l||v<r)continue
+   let f=hz*(j+.5*(r-l)/(2*v-l-r)),n=Math.round(69+12*Math.log2(f/440)-tuning)
+   if(f>42&&f<219)roots[group][(n+120)%12]+=v*(k%4===0?.25:1)*(f<60?.45:1)
+   if(f<260)continue
+   if(f<1060)lines[group][n]+=Math.sqrt(v)
+   let weight=v*(f>950?.65:1)
+   if(weight>power){lead=n;power=weight}
+  }
+  notes.push({lead,power});max=Math.max(max,power)
+ }
+ let bass=roots.map(row=>row.indexOf(Math.max(...row))+36)
+ const line=lines.map(row=>row.indexOf(Math.max(...row)))
+ return {count,bass,notes,max,line}
+}
+function arrange(m){
+ const {id,style=0,seed=1,blend=80,leadLevel=78}=m
+ const {count,bass,notes,max,line}=danceScore(m)
+ if(!max)throw Error('ملودی مشخصی پیدا نشد.')
+ const soft=m.arrangement==='air',bpm=soft?126:130
+ const bars=m.seconds?Math.round((m.seconds-4)*bpm/240/4)*4:112
+ const seconds=m.seconds||bars*240/bpm+4,N=Math.round(R*seconds),tick=(N-R*4)/(bars*16)
+ const L=new Float32Array(N),H=new Float32Array(N),bus=new Float32Array(N)
+ const cuts=[0,8,16,32,48,64,72,80,96,104,112].map(x=>Math.round(x*bars/448)*4)
+ const labels=['آغاز','ورود ضرب','تم اصلی','گسترش','اوج اول','میان‌پرده','خیز','اوج دوم','بازگشت','پایان']
+ let state=seed|0,rand=()=>((state=Math.imul(state,1664525)+1013904223|0)>>>0)/4294967296
+ const tau=Math.PI*2,table=Float32Array.from({length:65536},(_,i)=>Math.sin(tau*i/65536))
+ const sine=p=>table[(p*65536)&65535],freq=k=>440*2**((k-69)/12)
+ const waves=[3,6,12,18].map(n=>Float32Array.from(table,(_,i)=>{
+  let a=0;for(let j=1;j<=n;j++)a+=sine(i*j/65536)*(1-j/(n+2))/j
+  return a*.65
+ }))
+ const color=[1,.48,1.33,.78,.59,1.2][style],drive=blend/80
+ // A central pluck, detuned sides and a quieter octave share each detected note.
+ function voice(pos,n,len,gain,type,bright){
+  if(!n||!gain)return
+  let f=freq(n),inc=f/R,p=rand(),q=rand(),z=rand(),s=Math.round(pos*tick)
+  let size=Math.min(N-s,Math.round(tick*len)),pad=type===2,low=type===1
+  let wave=waves[Math.max(0,Math.min(3,Math.floor(Math.log2(R*.44/f/3)),Math.round(bright*color*3)))]
+  let attack=1/(R*(pad?.095:low?.003:.004)),release=1/Math.max(1,size*(pad?.37:.24))
+  let env=1,decay=Math.exp(-(pad?1:low?1.4:3.7)/size),spread=pad?.006:.0036
+  for(let i=0;i<size;i++){
+   let j=s+i,v=gain*env*Math.min(1,i*attack,(size-i)*release)
+   if(low)bus[j]+=v*(sine(p)+.25*sine(p*2)+.14*sine(p*3)+.13*wave[(p*65536)&65535])
+   else{
+    let w=v*(.28*sine(p)+.58*wave[(p*65536)&65535]+.105*sine(p*2))
+    L[j]+=w+v*.48*wave[(q*65536)&65535];H[j]+=w+v*.48*wave[(z*65536)&65535]
+   }
+   env*=decay;p+=inc;q+=inc*(1-spread);z+=inc*(1+spread)
+  }
+ }
+ let drums=[],section=0
+ for(let bar=0;bar<bars;bar++){
+  if(bar===cuts[section+1])section++
+  const stage=section,local=bar-cuts[stage],remain=cuts[stage+1]-bar,progress=local/(local+remain)
+  let src=(soft?[0,4,8,24,Math.floor(count*.75/4)*4,8,16,24,0,8]:
+   [0,0,8,16,24,Math.floor(count*.56/4)*4,0,Math.floor(count*.75/4)*4,8,0])[stage]
+  let block=(src+local+(seed-1)%4*4)%count
+  let calm=stage===5||stage===9,build=stage===0||stage===6,full=!calm&&!build
+  let intensity=calm?.18:build?.15+.75*progress:stage===7||stage===4?1:.72
+  let base=bar*16
+  if(!local&&stage)drums.push([base,'wash',.19])
+  if(remain===2&&!calm)drums.push([base,'rise',.15])
+  for(let j=0;j<16;j++){
+   let t=base+j,k=block*16+j,root=bass[k>>3],note=notes[k],beat=j%4
+   let gap=remain===1&&j>=14&&!calm
+   if(!gap&&full){
+    if(!beat)drums.push([t,'kick',.85])
+    if(j%8===4)drums.push([t,'clap',.31])
+    if(beat===2||intensity===1&&beat===3)drums.push([t,'hat',beat===2?.19:.073])
+    if(beat===2||beat===1||beat===3&&!soft)voice(t,root,beat===2?1.16:.95,beat===2?.55:.32,1,.45)
+   }
+   if(remain<=2&&!calm&&j<14&&!(j%(remain===2?4:j<8?2:1)))drums.push([t,'roll',.09+.13*j/16])
+   if(j%8===0){
+    voice(t,root+12,10,.16,2,.18)
+    if(calm||build)voice(t,root,9,.20,1,.3)
+    let held=line[k>>3]
+    if(held&&(stage===4||stage===7||calm||stage===3)){
+     voice(t,held,10,.30*leadLevel/78,2,soft?.35:.83)
+     if(stage===7||soft&&calm)voice(t,held+12,9,.128*leadLevel/78,2,.48)
+    }
+   }
+   if(gap||note.power<max*.032||!note.lead)continue
+   if((calm||soft&&stage===0)&&j%2)continue
+   let level=leadLevel/78*Math.min(1,Math.sqrt(note.power/max)*1.9)
+   let amplitude=level*(j%4===0?.43:j%2===0?.39:.32)*(stage===9?1-progress*.75:1)
+   voice(t,note.lead,calm?4.6:soft?2.5:1.95,amplitude,0,intensity)
+   if((stage===7||stage===4||soft&&calm)&&!(j%2))voice(t,note.lead-12,3.9,.24*level,0,.63)
+   if((stage===3||stage===7)&&j%4===2)voice(t,note.lead+12,2.8,.105*level,0,.22)
+  }
+  if(bar%8===0)postMessage({id,percent:Math.floor(65*bar/bars)})
+ }
+ voice(bars*16,bass[0]+12,30,.32,2,.2)
+ voice(bars*16,line[0],25,.32,0,.24)
+ drums.push([bars*16,'wash',.21])
+ // Ping-pong eighth-note delay, diffuse tails and kick ducking.
+ const d=Math.round(3*tick),u=Math.round(R*.071),v=Math.round(R*.089)
+ let x=0,y=0,sectionIndex=0
+ for(let i=0;i<N;i++){
+  let pos=i/tick
+  if(pos>=cuts[sectionIndex+1]*16)sectionIndex++
+  let side=[1,2,3,4,7,8].includes(sectionIndex)?Math.min(1,.33+(pos%4)*.57):1
+  if(i>=d){x+=.36*(H[i-d]-x);y+=.36*(L[i-d]-y)}
+  L[i]=L[i]*side+x*(soft?.32:.24)+(i>u?H[i-u]*.13:0)
+  H[i]=H[i]*side+y*(soft?.32:.24)+(i>v?L[i-v]*.13:0)
+ }
+ for(let [pos,kind,gain] of drums){
+  let start=Math.round(pos*tick),rise=kind==='rise',wash=kind==='wash',kick=kind==='kick',hat=kind==='hat',roll=kind==='roll'
+  let len=Math.min(N-start,Math.round(rise?32*tick:wash?R*2:kick?R*.46:hat?R*.15:R*.26))
+  let p=0,filter=0,last=0
+  for(let j=0;j<len;j++){
+   let i=start+j,t=j/R,r=j/len,a=rand()*2-1,b=rand()*2-1
+   let high=a-last;last=a
+   filter+=(a-filter)*(rise?.015+.56*r*r:.31)
+   let g=gain*drive*Math.min(1,(len-j)/128)
+   if(kick){
+    p+=(49+128*Math.exp(-t*58)+380*Math.exp(-t*480))/R
+    bus[i]+=g*(sine(p)*Math.exp(-t*8.3)+.24*high*Math.exp(-t*620))
+   }else if(rise||wash||hat){
+    let amp=g*(rise?r*r:Math.exp(-r*5))*(hat?.58:1)
+    let n=rise?filter:high*.56
+    L[i]+=amp*(n+b*.21);H[i]+=amp*(n-b*.21)
+   }else{
+    let envelope=Math.exp(-t*22)+(t<.029?.8*Math.exp(-(t%.01)*260):0)
+    bus[i]+=g*(.89*filter+.24*high+(roll?.62:.24)*sine(t*195))*envelope
+   }
+  }
+ }
+ postMessage({id,percent:94})
+ for(let i=0;i<N;i++){
+  let fade=.95*Math.min(1,i/(R*1.8),(N-i)/(R*1.55))
+  L[i]=fade*Math.tanh(1.68*(L[i]+bus[i]));H[i]=fade*Math.tanh(1.68*(H[i]+bus[i]))
+ }
+ postMessage({id,out:[L,H],labels,sections:cuts.slice(0,-1).map(b=>b*16*tick/R),jumps:[],outputBpm:Math.round(15*R/tick)},[L.buffer,H.buffer])
+}
 function compose(m){
+ if(m.arrangement==='pulse'||m.arrangement==='air')return arrange(m)
  const {id,style=0,seed=1,blend=80,leadLevel=78}=m
  const plan=preserve({...m,variant:(seed-1)%4,target:m.seconds||0,planOnly:true})
  let {first,last,N,jumps}=plan
@@ -1258,7 +1443,7 @@ function updateMode(){
  }
  $('wet').textContent=titles[mode]
  $('styleTitle').textContent=mode==='song'?'رنگ صدای بازنوازی':'سبک ریمیکس'
- $('heading').textContent={faithful:'همون آهنگ، با زمان مناسب',song:'بازنوازی ملودی اصلی',voice:'کاهش صدای خواننده',remix:'استودیو ریمیکس'}[mode]
+ $('heading').textContent={faithful:'همون آهنگ، با زمان مناسب',song:'تنظیم دوبارهٔ ملودی',voice:'کاهش صدای خواننده',remix:'استودیو ریمیکس'}[mode]
  $('introText').textContent={faithful:'فایل رو انتخاب کن. صدای خواننده، سازها و سرعت اصلی حفظ می‌شن.',song:'ملودی و زمان‌بندی رو از فایلت می‌گیریم و با صدای تازه اجرا می‌کنیم.',voice:'نسخهٔ استریو رو انتخاب کن تا صدای مرکزی کم بشه.',remix:'آهنگت رو اینجا بکش و رها کن یا از دستگاهت انتخاب کن.'}[mode]
  for(let [i,b] of [...$('cards').children].entries())b.lastChild.textContent=mode==='song'?songNames[i]:presets[i][0]
  $('another').disabled=!meta
@@ -1288,6 +1473,10 @@ $('another').onclick=()=>{
  if(!meta)return
  $('seed').value=(+$('seed').value%999999)+1
  pause();at=0;dry=false;change()
+}
+$('arrangement').onchange=()=>{
+ let classic=$('arrangement').value==='classic'
+ $('classicHelp').hidden=!classic;$('danceHelp').hidden=classic;change()
 }
 $('seed').onchange=()=>{$('seed').value=Math.max(1,Math.min(999999,Math.round(+$('seed').value)));change()}
 $('seconds').onchange=()=>{pause();at=0;change()}
@@ -1319,14 +1508,14 @@ function result(m){
    $('listenCuts').append(button)
   }
  }else if(mode==='song'){
-  let labels=m.sections.map((_,i)=>i?'بازنوازی '+i:'آغاز')
+  let labels=m.labels||m.sections.map((_,i)=>i?'بازنوازی '+i:'آغاز')
   m.sections.forEach((sec,i)=>{if(i>10)return;
    let b=document.createElement('button');b.textContent=labels[i]+' '+clock(sec)
    b.onclick=()=>{if(!mix)return;pause();dry=false;at=sec/mix.duration;play()}
    $('parts').append(b)
   })
   $('accents').parentElement.hidden=true
-  msg('بازنوازی '+songNames[style]+' • نسخهٔ '+$('seed').value+' • '+clock(mix.duration))
+  msg((m.outputBpm?m.outputBpm+' BPM • ':'بازنوازی ')+songNames[style]+' • نسخهٔ '+$('seed').value+' • '+clock(mix.duration))
  }else if(mode==='voice'){
   $('wet').textContent=$('stem').value==='solo'?'صدای جداشده':'وکال کمتر'
   msg($('wet').textContent+' آماده است • '+clock(mix.duration)+(m.narrow?' • فایل نزدیک به مونو است و جداسازی محدودتر است.':''))
@@ -1349,7 +1538,7 @@ function change(){
 function render(){
  if(working){queued=true;return}
  working=true;let [from,to]=region()
- worker.postMessage({mode,adaptive:$('adaptive').checked,solo:$('stem').value==='solo',karaoke:$('karaoke').checked,variant,target:+$('target').value,master:$('master').checked,weak:meta.weak,variable:meta.variable,style,seed:+$('seed').value,key:meta.key,blend:meta.weak?0:+$('blend').value,leadLevel:+$('leadLevel').value,strength:+$('strength').value,seconds:+$('seconds').value,from,to,params:params(),tempo:mode==='faithful'?meta.bpm:+$('bpm').value,shift:+$('offset').value/1000,pat,id:serial,six:$('meter').value==='6',guard:$('guard').checked,follow:$('follow').checked})
+ worker.postMessage({mode,arrangement:$('arrangement').value,adaptive:$('adaptive').checked,solo:$('stem').value==='solo',karaoke:$('karaoke').checked,variant,target:+$('target').value,master:$('master').checked,weak:meta.weak,variable:meta.variable,style,seed:+$('seed').value,key:meta.key,blend:meta.weak?0:+$('blend').value,leadLevel:+$('leadLevel').value,strength:+$('strength').value,seconds:+$('seconds').value,from,to,params:params(),tempo:mode==='faithful'?meta.bpm:+$('bpm').value,shift:+$('offset').value/1000,pat,id:serial,six:$('meter').value==='6',guard:$('guard').checked,follow:$('follow').checked})
 }
 function buttons(){
  for(let id of ['save','play','dry','wet'])$(id).disabled=!mix||(id==='save'&&!!encoding)

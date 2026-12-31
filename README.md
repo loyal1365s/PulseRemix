@@ -55,3 +55,9 @@ python tests/desktop.py
 ## MP3 encoder
 
 MP3 encoding uses [LAME](https://lame.sourceforge.net/) via [lamejs 1.2.1](https://github.com/zhuker/lamejs) by Alex Zhukov. The replaceable, unmodified encoder is stored in the inert `lame-code` script in `dist/index.html`. Replace its contents with a compatible build to relink. See [notices](dist/licenses/LAME.txt), [LGPL](dist/licenses/LGPL-3) and [GPL](dist/licenses/GPL-3).
+
+## تنظیم دوبارهٔ ملودی
+
+در این بخش «ترنس ملودیک» و «هاوس ملودیک» برای ورودی بی‌کلام با ضرب منظم ۴/۴ طراحی شده‌اند. تحلیل طیفی روی شبکهٔ دولاچنگ انجام می‌شود. موتور فرکانس‌های غالب و خط بیس را تخمین می‌زند و با ساز مجازی، درام و افکت استریو در ده بخش می‌نوازد. در حالت خودکار زمان حدود سه دقیقه و نیم است. برای زمان ثابت تعداد میزان‌ها و تمپو کمی تغییر می‌کند. انتخاب «بازنوازی طیفی قبلی» روش قبلی را فعال می‌کند.
+
+پردازش محلی است و به Suno متصل نیست. آواز، سازهای واقعی و هم‌نوازی پیچیده دقیق بازسازی نمی‌شوند. در ورودی کوتاه جمله‌ها تکرار می‌شوند. برای آزمون موتور از `node tests/arrange.cjs` استفاده کنید.
