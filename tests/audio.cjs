@@ -1,5 +1,5 @@
 const html=require('fs').readFileSync('dist/index.html','utf8')
-new Function(html.slice(html.indexOf('function engine'),html.indexOf('const localSession='))+html.slice(html.indexOf('const presets'),html.indexOf('let style='))+`
+new Function(html.slice(html.indexOf('function engine'),html.indexOf('const localSession='))+html.slice(html.indexOf('const presets'),html.lastIndexOf('let style='))+`
 let m;global.postMessage=x=>m=x;engine();let R=44100
 let silent=new Float32Array(R*16)
 function test(label,src,bpm,key){
@@ -23,6 +23,14 @@ for(let [label,freq] of [['C maj',[261.63,329.63,392]],['A min',[220,261.63,329.
 if(!m.weak||m.segments.length)throw Error('False tempo')
 }
 let musicTest=click(126,.19);test('Opposite polarity',[musicTest,musicTest.map(x=>-x)],126)
+let profile=m.genre
+if(!profile.name||profile.params[0]!==100)throw Error('missing profile')
+for(let on of ['0','1']){
+ onmessage({data:{adaptive:true,params:[100,44,0,0,0,0,0,0,100,0,0],tempo:126,pat:on.repeat(48),shift:0,from:0,to:4}})
+ if(!m.out)throw Error('missing adaptive render')
+ if(on==='0')global.autoResult=m.out[0]
+ else if(!m.out[0].every((x,i)=>x===global.autoResult[i]))throw Error('pattern overrode input attacks')
+}
 for(let [label,color,params,...p] of presets){
 onmessage({data:{params,tempo:140,pat:p.join(''),shift:0,from:0,to:12}})
 let a=m.out[0],peak=a.reduce((x,y)=>Math.max(x,Math.abs(y)),0);if(!(peak>0&&peak<.97&&a.length==Math.floor(12*R/(params[0]/100))))throw Error(label)
