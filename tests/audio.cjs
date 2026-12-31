@@ -1,5 +1,5 @@
 const html=require('fs').readFileSync('dist/index.html','utf8')
-new Function(html.slice(html.indexOf('function engine'),html.indexOf('const $='))+html.slice(html.indexOf('const presets'),html.indexOf('let style='))+`
+new Function(html.slice(html.indexOf('function engine'),html.indexOf('const localSession='))+html.slice(html.indexOf('const presets'),html.indexOf('let style='))+`
 let m;global.postMessage=x=>m=x;engine();let R=44100
 let silent=new Float32Array(R*16)
 function test(label,src,bpm,key){
