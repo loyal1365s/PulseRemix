@@ -39,6 +39,14 @@ function test(seconds,targets,weak=false){
   for(let c=0;c<2;c++)for(let j=0;j<n;j+=103)assert.ok(Math.abs(a.out[c][j]-src[c][j]*gain)<1e-6)
  }
 }
+// Repeating transient pattern with an unmetered intro and outro.
+let clip=Float32Array.from({length:40*R},(_,i)=>i<5*R||i>35*R?0:.4*Math.sin((i%R)*.044)*Math.exp(-(i%22050)/800))
+send({src:[clip],R})
+let first=send({mode:'faithful',from:0,to:40,tempo:120,variable:true,master:false})
+assert.ok(first.options>1)
+assert.ok(first.jumps[0][0]+first.jumps[0][1]>=4&&first.jumps[0][0]<=36)
+let second=send({mode:'faithful',from:0,to:40,tempo:120,variable:true,master:false,variant:1})
+assert.notEqual(first.jumps[0][1],second.jumps[0][1])
 test(.25,[0],true)
 test(12,[0,240])
 test(174.37,[0,180,300])
