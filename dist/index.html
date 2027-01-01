@@ -733,6 +733,68 @@ function transform(size){
 // Track the actual spectral ridges in each input frame. New oscillators
 // interpolate pitch and level between frames, with no PCM copied to output.
 // Read sixteenth-note peaks and a slower bass line directly from the selection.
+// Separate recurrent accompaniment from the foreground before tracing the
+// strongest continuous pitch path. No note is invented in a silent frame.
+function traceLead(frames,notes,max){
+ let repetition=0,period=0
+ for(let lag of [16,32,48,64,96,128]){
+  if(frames.length<lag*3)continue
+  let dot=0,aa=0,bb=0
+  for(let t=lag;t<frames.length;t++){
+   let a=frames[t],b=frames[t-lag]
+   for(let n=55;n<=91;n++){dot+=a[n]*b[n];aa+=a[n]*a[n];bb+=b[n]*b[n]}
+  }
+  let similarity=dot/Math.sqrt(aa*bb+1e-12)
+  if(similarity>repetition+.015){repetition=similarity;period=lag}
+ }
+ let beds=[]
+ if(period&&repetition>.24){
+  for(let i=0;i<period;i++){
+   let row=new Float32Array(96)
+   for(let n=55;n<=91;n++){
+    let levels=[]
+    for(let j=i;j<frames.length;j+=period)levels.push(frames[j][n])
+    levels.sort((a,b)=>a-b)
+    row[n]=levels[Math.floor(levels.length*.43)]
+   }
+   beds.push(row)
+  }
+ }
+ let prev=[{pitch:0,total:0}]
+ for(let i=0;i<frames.length;i++){
+  let row=frames[i],bed=period?beds[i%period]:null,best=0,options=[]
+  for(let n=55;n<=91;n++){
+   if(row[n]<Math.max(notes[i].power*.16,max*.024,1e-9))continue
+   let octave=row[n-12]||0
+   let novelty=Math.max(.23,1-.85*(bed?.[n]||0)/row[n])
+   let value=row[n]*novelty*(octave>row[n]*.62?.64:1)
+   best=Math.max(best,value)
+   options.push({pitch:n,value})
+  }
+  if(!options.length)options.push({pitch:0,value:0})
+  for(let opt of options){
+   opt.total=-Infinity
+   for(let prior of prev){
+    let d=Math.abs(opt.pitch-prior.pitch)
+    let cost=!prior.pitch||!opt.pitch?0:d===0?0:.10+.034*Math.min(d,15)+(d>=11?.26:0)
+    let score=prior.total-cost
+    if(score>opt.total){opt.total=score;opt.link=prior}
+   }
+   opt.total+=opt.value/(best+1e-12)
+  }
+  prev=options
+ }
+ let cursor=prev.reduce((a,b)=>a.total>b.total?a:b)
+ for(let i=notes.length-1;i>=0;i--){
+  let n=notes[i],row=frames[i],pitch=cursor.pitch
+  n.backing=n.lead
+  n.lead=pitch
+  n.power=row[pitch]||0
+  n.span=1
+  if(pitch&&notes[i+1]?.lead===pitch&&frames[i+1][pitch]<row[pitch]*1.65)n.span+=notes[i+1].span
+  cursor=cursor.link
+ }
+}
 function danceScore(m){
  const bpm=Math.abs(m.tempo-detected)<.06?detected:m.tempo,step=R*15/bpm
  const size=4096,{re,im,fft}=transform(size),a=data[0],b=data[1]||a
@@ -743,7 +805,7 @@ function danceScore(m){
  offset-=Math.round(offset*bpm/60)*60/bpm
  if(start===0&&env[0]>vol*.18&&!m.shift)offset=0
  const count=Math.max(1,Math.min(256,Math.floor((end-start)/step/16+.04)))
- let notes=[],roots=[],lines=[],mag=new Float32Array(size/2),max=0
+ let frames=[],notes=[],roots=[],lines=[],mag=new Float32Array(size/2),max=0
  for(let k=0;k<count*16;k++){
   let mid=start+Math.round(offset*R+(k+.5)*step)
   for(let j=0;j<size;j++){
@@ -751,21 +813,32 @@ function danceScore(m){
    re[j]=i>=start&&i<end?(Math.abs(a[i]+b[i])<1e-7?a[i]:(a[i]+b[i])*.5)*win[j]:0;im[j]=0
   }
   fft(-1)
-  for(let j=0;j<Math.min(size/2,1700/hz+2);j++)mag[j]=Math.hypot(re[j],im[j])
-  let lead=0,power=0,group=k>>3
+  for(let j=0;j<Math.min(size/2,4800/hz+2);j++)mag[j]=Math.hypot(re[j],im[j])
+  let lead=0,power=0,group=k>>3,row=new Float32Array(96)
+  frames.push(row)
   if(k%8===0){roots.push(new Float32Array(12));lines.push(new Float32Array(100))}
   for(let j=2;j<1600/hz&&j<mag.length-1;j++){
    let v=mag[j],l=mag[j-1],r=mag[j+1]
    if(v<=l||v<r)continue
    let f=hz*(j+.5*(r-l)/(2*v-l-r)),n=Math.round(69+12*Math.log2(f/440)-tuning)
    if(f>42&&f<219)roots[group][(n+120)%12]+=v*(k%4===0?.25:1)*(f<60?.45:1)
-   if(f<260)continue
+   if(f<194||n>91)continue
    if(f<1060)lines[group][n]+=Math.sqrt(v)
-   let weight=v*(f>950?.65:1)
+   // Harmonics reinforce a fundamental only when it is itself present.
+   let weight=v*(f>1080?.73:f<255?.58:1)
+   let support=0
+   for(let h=2;h<=4;h++){
+    let center=Math.round(h*f/hz)
+    if(center>=mag.length-2||center*hz>4700)break
+    support+=Math.min(v,Math.max(mag[center-1],mag[center],mag[center+1]))/h
+   }
+   weight+=.64*support
+   row[n]=Math.max(row[n],weight)
    if(weight>power){lead=n;power=weight}
   }
   notes.push({lead,power});max=Math.max(max,power)
  }
+ traceLead(frames,notes,max)
  let bass=roots.map(row=>row.indexOf(Math.max(...row))+36)
  const line=lines.map(row=>row.indexOf(Math.max(...row)))
  return {count,bass,notes,max,line}
@@ -792,10 +865,10 @@ function arrange(m){
  function voice(pos,n,len,gain,type,bright){
   if(!n||!gain)return
   let f=freq(n),inc=f/R,p=rand(),q=rand(),z=rand(),s=Math.round(pos*tick)
-  let size=Math.min(N-s,Math.round(tick*len)),pad=type===2,low=type===1
+  let size=Math.min(N-s,Math.round(tick*len)),pad=type===2,low=type===1,held=type===3
   let wave=waves[Math.max(0,Math.min(3,Math.floor(Math.log2(R*.44/f/3)),Math.round(bright*color*3)))]
-  let attack=1/(R*(pad?.095:low?.003:.004)),release=1/Math.max(1,size*(pad?.37:.24))
-  let env=1,decay=Math.exp(-(pad?1:low?1.4:3.7)/size),spread=pad?.006:.0036
+  let attack=1/(R*(pad?.095:held?.012:low?.003:.004)),release=1/Math.max(1,size*(pad?.37:.24))
+  let env=1,decay=Math.exp(-(pad?1:held?.92:low?1.4:3.7)/size),spread=pad?.006:.0036
   for(let i=0;i<size;i++){
    let j=s+i,v=gain*env*Math.min(1,i*attack,(size-i)*release)
    if(low)bus[j]+=v*(sine(p)+.25*sine(p*2)+.14*sine(p*3)+.13*wave[(p*65536)&65535])
@@ -803,10 +876,11 @@ function arrange(m){
     let w=v*(.28*sine(p)+.58*wave[(p*65536)&65535]+.105*sine(p*2))
     L[j]+=w+v*.48*wave[(q*65536)&65535];H[j]+=w+v*.48*wave[(z*65536)&65535]
    }
-   env*=decay;p+=inc;q+=inc*(1-spread);z+=inc*(1+spread)
+   let step=held?inc*(1+.0027*Math.min(1,i/(R*.32))*sine(i*5.3/R)):inc
+   env*=decay;p+=step;q+=step*(1-spread);z+=step*(1+spread)
   }
  }
- let drums=[],section=0
+ let drums=[],section=0,nextLead=0
  for(let bar=0;bar<bars;bar++){
   if(bar===cuts[section+1])section++
   const stage=section,local=bar-cuts[stage],remain=cuts[stage+1]-bar,progress=local/(local+remain)
@@ -837,11 +911,17 @@ function arrange(m){
      if(stage===7||soft&&calm)voice(t,held+12,9,.128*leadLevel/78,2,.48)
     }
    }
-   if(gap||note.power<max*.032||!note.lead)continue
-   if((calm||soft&&stage===0)&&j%2)continue
+   if(gap)continue
+   if(note.backing&&note.backing!==note.lead&&!calm&&stage!==0){
+    voice(t,note.backing,1.75,.115*leadLevel/78,0,.44)
+   }
+   if(t<nextLead||note.power<max*.024||!note.lead)continue
+   if((calm||soft&&stage===0)&&j%2&&note.span===1)continue
    let level=leadLevel/78*Math.min(1,Math.sqrt(note.power/max)*1.9)
    let amplitude=level*(j%4===0?.43:j%2===0?.39:.32)*(stage===9?1-progress*.75:1)
-   voice(t,note.lead,calm?4.6:soft?2.5:1.95,amplitude,0,intensity)
+   let hold=Math.min(8,note.span,16-j)
+   nextLead=t+hold
+   voice(t,note.lead,hold>1?hold+.64:calm?4.6:soft?2.5:1.95,amplitude,hold>1?3:0,intensity)
    if((stage===7||stage===4||soft&&calm)&&!(j%2))voice(t,note.lead-12,3.9,.24*level,0,.63)
    if((stage===3||stage===7)&&j%4===2)voice(t,note.lead+12,2.8,.105*level,0,.22)
   }
