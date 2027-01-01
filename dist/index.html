@@ -170,6 +170,7 @@ body:not([data-mode=faithful]) .faithfulOnly,body[data-mode=faithful] .noVoice,b
 @media(max-width:770px){.modebar{grid-template-columns:repeat(2,minmax(0,1fr))}.modebar button{font-size:12px}#faithPanel .actions{flex-wrap:wrap;justify-content:start}#faithPanel select{max-width:100%}}
 #exportRow{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}#exportRow select{padding:7px}a{color:var(--g)}#fileReady{font-weight:bold}#save,#match{background:var(--g);color:#111;font-weight:bold}#genrePanel p{margin:10px 0}#genrePanel label{cursor:pointer}body[data-mode=song] details.noVoice{display:none}button:disabled{cursor:wait}
 @media(max-width:620px){#exportRow,#exportRow label{width:100%}#exportRow label{display:flex;justify-content:space-between;align-items:center}#deck .actions{gap:6px}}
+#uvrSettings select{max-width:min(78vw,310px)}#stemReport{overflow-wrap:anywhere}
 </style>
 <nav><header><div class=actions><button id=help data-icon="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20 M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17v.1">راهنما</button><button class=quiet id=offline data-icon="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5">نسخه آفلاین</button><span class=line></span><span class=badge>پردازش روی دستگاه شما</span></div><div class=brand><div class=logo></div>PULSE</div></header></nav>
 <main><div class=modebar id=modes role=group aria-label="نوع خروجی">
@@ -211,9 +212,30 @@ body:not([data-mode=faithful]) .faithfulOnly,body[data-mode=faithful] .noVoice,b
 <input id=strength aria-label="شدت کاهش صدای خواننده" type=range min=0 max=100 value=98>
 <p>اگر صدای سازها بیش از حد کم شد، حذف قوی را خاموش کن تا جداسازی تطبیقی فعال شود. صدای خروجی را انتخاب کن و با دکمهٔ «ساخت و دانلود» ذخیره کن. ممکن است بخشی از سازها هم ضعیف شود یا صدای خواننده و پژواک آن باقی بماند. برای فایل مونو نتیجه محدود است.</p>
 <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-<div class="row wrap"><b>جداسازی خواننده و سازها با Demucs</b><a id=setup href="https://github.com/loyal1365s/PulseRemix#desktop" target="_blank" rel="noopener" style="color:var(--g)">راهنمای اجرای محلی</a></div>
+<div class="row wrap"><b>جداسازی محلی با UVR 6 و Demucs</b><a id=setup href="https://github.com/loyal1365s/PulseRemix#desktop" target="_blank" rel="noopener" style="color:var(--g)">راهنمای اجرای محلی</a></div>
 <p id=localInfo>این گزینه در نسخهٔ محلی کامپیوتر فعال می‌شود. در حالت مرورگر، تفکیک ساز و صدای خواننده تقریبی است.</p>
+<div id=uvrPanel hidden>
+<div class="row wrap"><label>موتور <select id=uvrEngine><option value=demucs>Demucs</option><option value=uvr>UVR 6</option></select></label><button id=scanUVR>بازخوانی مدل‌ها</button></div>
+<div id=uvrSettings hidden><div class="row wrap">
+<label>مدل اصلی <select id=modelA dir=ltr></select></label>
+<label>مدل دوم برای ترکیب <select id=modelB dir=ltr></select></label>
+<label><input type=checkbox id=uvrCpu> فقط CPU</label></div>
+<p>مدل‌های مخصوص خواننده و سازها را انتخاب کن. ترکیب دو مدل با میانگین برابر انجام می‌شود و زمان بیشتری می‌برد.</p></div>
+<p id=scanNote role=status></p></div>
 <div id=localButtons class="actions wrap" hidden><button id=separate disabled>جداسازی کامل فایل</button><button id=band disabled>دانلود سازها</button><button id=vocals disabled>دانلود صدای خواننده</button></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<b>میکس خروجی‌های UVR</b>
+<p>فایل‌های هم‌زمان از یک جداسازی را وارد کن. برای ریمیکس بی‌کلام، فقط فایل سازها کافی است. پردازش در همین مرورگر انجام می‌شود.</p>
+<div class="actions wrap"><button id=pickBand>انتخاب سازها</button><button id=pickVoice>انتخاب خواننده</button></div>
+<input hidden type=file id=bandFile accept="audio/*"><input hidden type=file id=voiceFile accept="audio/*">
+<div class=sliders>
+<label>سازها <output id=gainBand>100%</output><input type=range min=0 max=100 id=stemBand value=100></label>
+<label>خواننده <output id=gainVoice>0%</output><input type=range min=0 max=100 id=stemVoice value=0></label>
+</div>
+<p id=stemReport role=status></p>
+<div class="actions wrap"><button id=previewStems disabled>پیش‌شنیدن</button><button id=saveStems disabled>دانلود میکس</button><button id=remixStems class=primary disabled>ریمیکس این میکس</button></div>
+<audio hidden controls id=uvrPlayer style="width:100%;margin-top:12px"></audio>
+
 </section>
 <section class="panel oldOnly" id=genrePanel><div class="row wrap"><h2>تنظیم بر اساس اجرای آهنگ</h2><button id=match>تشخیص و تنظیم خودکار</button></div><p id=genreReport>پس از انتخاب فایل، الگوی ضرب و توزیع انرژی بررسی می‌شود.</p><label><input id=adaptive type=checkbox checked> هماهنگی درام با ضرب‌های واقعی آهنگ</label><p>با خاموش کردن این گزینه، الگوی دستی درام جایگزین می‌شود.</p></section><section class=noVoice><div class=row><h2 id=styleTitle>سبک ریمیکس</h2><button id=shuffle class=quiet data-icon="M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3">انتخاب تصادفی</button></div><div class=cards id=cards></div></section>
 <section class=panel><div class="row oldOnly"><h2>میز تنظیم صدا</h2><div class=actions><button id=recall class=quiet>فراخوانی</button><button id=store class=quiet>ذخیره تنظیمات</button><button id=reset class=quiet>↺ بازنشانی</button></div></div><div class="sliders oldOnly" id=basic></div>
@@ -1537,13 +1559,98 @@ $('reset').onclick=()=>preset(style)
 $('store').onclick=()=>{try{localStorage.setItem('pulse1',JSON.stringify([style,params(),pat.join(''),$('meter').value]));msg('تنظیمات ذخیره شد.')}catch{msg('ذخیره‌سازی در مرورگر غیرفعال است.')}}
 $('recall').onclick=()=>{try{let cfg=JSON.parse(localStorage.getItem('pulse1'));$('meter').value=cfg[3]||'4';preset(...cfg)}catch{msg('تنظیماتی پیدا نشد.')}}
 let variant=0,mode='faithful',editMap=[],outEnv=null,stems=null,separating=false
+let imported=[null,null],previewURL=null,stemVersion=0
+function refreshMixer(){
+ stemVersion++
+ let player=$('uvrPlayer')
+ player.pause();player.hidden=true
+ if(previewURL){URL.revokeObjectURL(previewURL);previewURL=null}
+ $('stemReport').textContent=imported.map((f,i)=>f?(i?'خواننده • ':'سازها • ')+(f.name||'آماده'):'').filter(Boolean).join(' | ')
+ $('remixStems').disabled=$('saveStems').disabled=$('previewStems').disabled=!imported.some(Boolean)
+}
+for(const [i,key] of ['Band','Voice'].entries()){
+ let input=$(key.toLowerCase()+'File')
+ $('pick'+key).onclick=()=>input.click()
+ input.onchange=()=>{
+  if(!input.files[0])return
+  imported[i]=input.files[0];input.value=''
+  if(i&&!imported[0])$('stemVoice').value=100
+  $('gainVoice').textContent=$('stemVoice').value+'%'
+  refreshMixer()
+ }
+ $('stem'+key).oninput=()=>{$('gain'+key).textContent=$('stem'+key).value+'%';refreshMixer()}
+}
+for(let action of ['previewStems','saveStems','remixStems'])$(action).onclick=async()=>{
+ if(!imported.some(Boolean)||encoding)return
+ refreshMixer()
+ const rev=stemVersion,levels=[+$('stemBand').value/100,+$('stemVoice').value/100]
+ if(!imported.some((f,i)=>f&&levels[i])){$('stemReport').textContent='صدای حداقل یک فایل را زیاد کن.';return}
+ try{
+  ctx??=new AudioContext({sampleRate:44100});ctx.resume()
+  const tracks=await Promise.all(imported.map(async(f,i)=>f&&levels[i]?ctx.decodeAudioData(await f.arrayBuffer()):null))
+  if(rev!==stemVersion)return
+  const active=tracks.filter(Boolean),n=Math.max(...active.map(t=>t.length))
+  if(active.some(t=>n-t.length>ctx.sampleRate*.1)){$('stemReport').textContent='زمان دو فایل یکسان نیست. از خروجی‌های یک جداسازی استفاده کن.';return}
+  const buf=ctx.createBuffer(2,n,ctx.sampleRate)
+  let peak=1
+  for(let ch=0;ch<2;ch++){
+   let dst=buf.getChannelData(ch)
+   tracks.forEach((t,i)=>{
+    if(!t)return
+    let src=t.getChannelData(Math.min(ch,t.numberOfChannels-1))
+    for(let k=0;k<src.length;k++)dst[k]+=src[k]*levels[i]
+   })
+   for(let k=0;k<n;k++)peak=Math.max(peak,Math.abs(dst[k]))
+  }
+  if(peak>1)for(let ch=0;ch<2;ch++){
+   let dst=buf.getChannelData(ch)
+   for(let i=0;i<n;i++)dst[i]/=peak
+  }
+  if(action==='saveStems'){
+   if(!source){download(wav(buf,24),'UVR-Mix.wav');return}
+   exportAudio(buf,'UVR-Mix');return
+  }
+  const audio=wav(buf,24)
+  if(action==='previewStems'){
+   pause();let player=$('uvrPlayer')
+   player.src=previewURL=URL.createObjectURL(audio);player.hidden=false;player.play().catch(()=>{})
+  }else{
+   $('arrangement').value='source';$('arrangement').onchange()
+   document.querySelector('button[data-mode=song]').click()
+   await load(new File([audio],'UVR-Mix.wav',{type:'audio/wav'}))
+  }
+ }catch{if(rev===stemVersion)$('stemReport').textContent='خواندن فایل انجام نشد. نسخهٔ WAV را امتحان کن.'}
+}
+function engineState(){
+ let u=$('uvrEngine').value==='uvr'
+ $('uvrSettings').hidden=!u
+ $('separate').disabled=separating||!source||!$('uvrEngine').value||(u&&(!$('modelA').options.length||$('modelA').value===$('modelB').value))
+}
+$('uvrEngine').onchange=$('modelA').onchange=$('modelB').onchange=engineState
+$('scanUVR').onclick=async()=>{
+ $('scanUVR').disabled=true
+ try{
+  let response=await fetch('/models',{headers:{'X-Pulse':localSession}})
+  if(!response.ok)throw Error()
+  let {models,uvr,demucs}=await response.json()
+  $('modelA').replaceChildren();$('modelB').replaceChildren(new Option('بدون مدل دوم',''))
+  models.forEach((name,i)=>{for(const id of ['modelA','modelB'])$(id).add(new Option(name,i))})
+  $('uvrEngine').options[0].disabled=!demucs
+  $('uvrEngine').options[1].disabled=!uvr
+  $('uvrEngine').value=models.length?'uvr':demucs?'demucs':uvr?'uvr':''
+  $('scanNote').textContent=!uvr?'UVR 6 پیدا نشد. مسیر UVR_CLI را بررسی و برنامه را دوباره اجرا کن.':models.length?'مدل‌های نصب‌شده • '+models.length:'در UVR یک مدل وکال MDX-Net یا VR Arc نصب کن و بازخوانی را بزن.'
+ }catch{$('scanNote').textContent='فهرست مدل‌ها دریافت نشد. UVR_CLI list-models را در ویندوز بررسی کن.'}
+ finally{$('scanUVR').disabled=false;engineState()}
+}
 function resetStems(){
+ imported=[null,null];refreshMixer()
  stems=null
  $('band').disabled=$('vocals').disabled=true
- $('separate').disabled=separating||!source
- if(localSession)$('localInfo').textContent='پردازش روی همین کامپیوتر انجام می‌شود. بار اول مدل دانلود می‌شود. جداسازی ممکن است چند دقیقه طول بکشد.'
+ engineState()
+ if(localSession)$('localInfo').textContent='پردازش روی همین کامپیوتر انجام می‌شود. مدل‌های UVR را از قبل نصب کن. Demucs بار اول مدل را دریافت می‌کند. جداسازی ممکن است چند دقیقه طول بکشد.'
 }
 if(localSession){
+ $('uvrPanel').hidden=false;$('scanUVR').click()
  $('localButtons').hidden=false
  $('setup').hidden=true
  resetStems()
@@ -1553,19 +1660,23 @@ $('separate').onclick=async()=>{
  const request=gen,buf=source
  if(buf.length*4>180*1024*1024-44){$('localInfo').textContent='فایل برای پردازش محلی طولانی است. یک قطعهٔ کوتاه‌تر انتخاب کن.';return}
  separating=true;resetStems()
+ const engineName=$('uvrEngine').value,choices=[$('modelA').value,$('modelB').value].filter(Boolean)
+ $('scanUVR').disabled=true
  $('localInfo').textContent='مدل در حال جداسازی است. پنجرهٔ اجرا را باز نگه دار…'
  try{
   const audio=wav({sampleRate:buf.sampleRate,length:buf.length,getChannelData:i=>buf.getChannelData(Math.min(i,buf.numberOfChannels-1))},16)
-  const response=await fetch('/separate',{method:'POST',headers:{'X-Pulse':localSession},body:audio})
+  const response=await fetch('/separate',{method:'POST',headers:{'X-Pulse':localSession,'X-Engine':engineName,'X-Models':choices.join(','),'X-CPU':$('uvrCpu').checked?'1':'0'},body:audio})
+  if(response.status===422){if(request===gen)$('localInfo').textContent='مدلی انتخاب کن که دو فایل Vocals و Instrumental بسازد.';return}
   if(!response.ok)throw Error()
   let result=await response.blob(),size=new DataView(await result.slice(0,4).arrayBuffer()).getUint32(0,true)
   if(request!==gen)return
   if(size<44||size+48>result.size)throw Error()
   stems=[result.slice(4,4+size,'audio/wav'),result.slice(4+size,result.size,'audio/wav')]
+  imported=stems.slice();refreshMixer()
   $('band').disabled=$('vocals').disabled=false
   $('localInfo').textContent='دو خروجی آماده‌اند. فرمت را از پخش‌کننده انتخاب کن و دکمهٔ دانلود سازها یا خواننده را بزن.'
  }catch{if(request===gen)$('localInfo').textContent='جداسازی انجام نشد. وضعیت دانلود مدل و پیام پنجرهٔ اجرا را بررسی کن.'}
- finally{separating=false;$('separate').disabled=!source}
+ finally{separating=false;$('scanUVR').disabled=false;engineState()}
 }
 ;['band','vocals'].forEach((id,i)=>$(id).onclick=async()=>{
  if(!stems||encoding)return
