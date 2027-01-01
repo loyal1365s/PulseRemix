@@ -1,42 +1,66 @@
 # PulseRemix
 
-استودیوی فارسی برای تنظیم مدت ضبط اصلی، ساخت آهنگ بی‌کلام، ریمیکس و کاهش صدای خواننده. پردازش صدا روی دستگاه خودتان انجام می‌شود.
+**استودیوی فارسی ریمیکس و ویرایش آهنگ** · **Local audio editing and remixing with a Persian interface**
 
-## اجرای نسخهٔ مرورگر
+[Downloads / دریافت نسخه‌ها](https://github.com/loyal1365s/PulseRemix/releases) · [راهنمای فارسی](GUIDE.fa.md) · [English guide](GUIDE.en.md) · [Source ZIP](https://github.com/loyal1365s/PulseRemix/archive/refs/heads/main.zip)
 
-[کل پروژه را دریافت کنید](https://github.com/loyal1365s/PulseRemix/archive/refs/heads/main.zip)، فایل فشرده را باز کنید و `dist/index.html` را در مرورگر باز کنید. فونت و موتور پردازش مرورگر داخل فایل هستند. برای آزمایش اولیه روی «تست با مترونوم» بزنید.
+## شروع سریع
 
-- **نسخهٔ جدید از اصل آهنگ** حالت پیش‌فرض است. پالس فقط از خود ضبط استفاده می‌کند. در حالت خودکار، فایل بین ۳ تا ۵ دقیقه بدون برش می‌ماند. برای فایل کوتاه‌تر، پالس با بررسی الگوی ضرب و شباهت شکل موج به دنبال یک بخش تکرارشونده در میانهٔ اجرا می‌گردد. در صورت یافتن چند انتخاب، دکمهٔ انتخاب بخش دیگر فعال می‌شود. بخشی از اجرا تکرار و برای فایل بلندتر بخشی از میانه حذف می‌شود. برنامه در صورت تشخیص ضرب پایدار تلاش می‌کند طول تغییر را با ضرب هماهنگ کند. ابتدا و پایان حفظ می‌شوند. برای شنیدن محل اتصال، روی زمان آن بزنید. در ضبط‌های آوازی احتمال تکرار یا قطع بخشی از کلمات وجود دارد.
-- انتخاب زمان دقیق ۳، ۴ یا ۵ دقیقه ممکن است به اتصال خارج از ضرب نیاز داشته باشد. تنظیم بلندی صدا یک ضریب مشترک برای هر دو کانال اعمال می‌کند و افزایش سطح به ۳ دسی‌بل محدود است. برای حفظ سطح اصلی این گزینه را خاموش کنید.
-- **بازنوازی ملودی اصلی** فرکانس و شدت صداهای برجستهٔ ورودی را در پنجره‌های متوالی تحلیل می‌کند و با نوسان‌سازها بازمی‌نوازد. در حالت خودکار برای قطعات کوتاه از جمله‌های مشابه و تغییر رنگ صدا استفاده می‌کند. خروجی صدای ساز مجازی دارد و کلام خواننده بازسازی نمی‌شود. در میکس‌های شلوغ تفکیک ملودی اصلی از هارمونی دقیق نیست.
-- **ریمیکس با افکت** با سنجش شدت بیس، انرژی فرکانس‌های بالا، سرعت و تراکم ضرب‌ها یک خانوادهٔ سبکی را تخمین می‌زند و تنظیمات اولیه را انتخاب می‌کند. در حالت خودکار، ضرب‌های تشخیص داده‌شده در خود فایل درام را فعال می‌کنند. با خاموش کردن این گزینه می‌توانید از الگوی دستی استفاده کنید. تشخیص سبک تقریبی است.
-- **حذف صدای خواننده** در مرورگر دو روش دارد. حالت قوی مرکز استریو را در بخش بزرگی از طیف کاهش می‌دهد و ممکن است سازهای مرکزی را هم حذف کند. حالت تطبیقی از صدای تکرارشونده و اطلاعات استریو کمک می‌گیرد. در فایل مونو فقط روش تطبیقی فعال است. از فهرست «صدای خروجی» می‌توانید موسیقی با وکال کمتر یا بخش جداشده را انتخاب کنید. هیچ‌کدام تضمین جداسازی کامل نیست.
-- **خروجی** در هر چهار حالت، فرمت MP3 با نرخ ۱۹۲ یا ۳۲۰ کیلوبیت یا WAV با عمق ۱۶ یا ۲۴ بیت را از پخش‌کننده انتخاب کنید. «ساخت و دانلود» خروجی پردازش‌شده را ذخیره می‌کند. اگر مرورگر دانلود خودکار را نپذیرد، روی لینک آماده‌شده بزنید. با تغییر تنظیمات، لینک قبلی غیرفعال می‌شود.
+بستهٔ Web را از حالت فشرده خارج کنید و `dist/index.html` را باز کنید. یک فایل را روی صفحه بکشید یا با مترونوم امتحان کنید. برای حفظ هویت آهنگ، «تنظیم دوبارهٔ ملودی ← ریمیکس با حفظ اجرای اصلی» را انتخاب کنید. بعد از مقایسه با اصل، فرمت را انتخاب کنید و «ساخت و دانلود» را بزنید.
+
+## امکانات
+
+| بخش | قابلیت‌ها |
+|---|---|
+| ورود و پخش | انتخاب یا کشیدن فایل، تغییر آهنگ، تست مترونوم، شکل موج، پرش زمانی، توقف، تکرار، کلید فاصله و مقایسهٔ اصل و خروجی |
+| تحلیل | مدت، سطح اوج، کانال‌ها، نرخ نمونه‌برداری پس از رمزگشایی، گام احتمالی و جایگزین، تمپو و تغییرات آن، بازه‌های شنیدنی ۸ ثانیه‌ای، تراکم تأکیدها و تخمین خانوادهٔ سبک |
+| تنظیم مدت | حفظ ضبط اصلی در بازهٔ ۳ تا ۵ دقیقه، تکرار یا حذف از میانه با اتصال نرم، زمان دقیق ۳، ۴ یا ۵ دقیقه، شنیدن محل اتصال، انتخاب جایگزین در صورت وجود و تنظیم بلندی تا ۳ دسی‌بل افزایش |
+| برش و ضرب | انتخاب ابتدا و انتها، کل آهنگ یا پرانرژی‌ترین ۱۶ ضرب، ضرب‌گیری دستی، نصف و دو برابر کردن تمپو، بازگشت به تشخیص اولیه، جابه‌جایی میلی‌ثانیه‌ای، دنبال کردن تغییر سرعت و حذف درام و برش ریتمیک |
+| ریمیکس با افکت | تشخیص خودکار، درام هماهنگ با ضرب ورودی، الگوی دستی ۴/۴ با ۱۶ گام یا ۶/۸ با ۱۲ گام برای کیک، اسنیر و های‌هت، انتخاب تصادفی، ذخیرهٔ محلی، فراخوانی و بازنشانی تنظیمات |
+| شش سبک | کلاب هاوس، لوفای، تکنو، ترپ، اسلو و ریورب، اسپید آپ |
+| کنترل صدا | سرعت، شدت درام، بیس، صدای زیر، اکو، ریورب، سایدچین، تکرار ریتمیک، پهنای استریو، اشباع و محو ابتدا و انتها |
+| تنظیم دوبارهٔ ملودی | ریمیکس روی ضبط اصلی با تقویت ضرب‌های بیس، اکو و تغییر پهنا، بازنوازی ترنس و هاوس ملودیک یا اجرای طیفی، تشخیص هارمونیک‌ها و نت‌های کشیده، شش رنگ صوتی، تنظیم جزئیات، برجستگی ملودی، شمارهٔ نسخه و پرش بین بخش‌ها |
+| کاهش وکال در مرورگر | کاهش مرکز استریو یا پردازش تطبیقی، تنظیم شدت، شنیدن و ذخیرهٔ موسیقی یا قسمت حذف‌شده |
+| جداسازی محلی | Demucs یا UVR 6 با مدل‌های دوخروجی MDX-Net و VR Arc، بازخوانی مدل‌ها، میانگین دو مدل، گزینهٔ CPU و دریافت جداگانهٔ ساز و خواننده |
+| میکسر | ورود خروجی UVR، تنظیم مستقل صدای خواننده و سازها، پیش‌شنیدن، ذخیره و ارسال میکس به بخش تنظیم |
+| فایل و حریم خصوصی | پردازش روی دستگاه، راهنمای داخلی، دریافت نسخهٔ آفلاین، فونت فارسی تعبیه‌شده، MP3 با نرخ ۱۹۲ یا ۳۲۰ کیلوبیت و WAV با عمق ۱۶ یا ۲۴ بیت، لینک دانلود جایگزین |
+
+ورودی MP3، WAV، FLAC، M4A و OGG به پشتیبانی مرورگر وابسته است. تغییر سرعت روی زیر و بمی هم اثر دارد. بازنوازی ساز مجازی برای قطعات بی‌کلام با ضرب منظم مناسب‌تر است. در فایل مونو فقط کاهش تطبیقی مرورگر در دسترس است. جداسازی کامل، تشخیص دقیق سبک و بازسازی آواز تضمین نمی‌شوند.
 
 <a id="desktop"></a>
-## جداسازی وکال روی کامپیوتر
 
-نسخهٔ محلی همان رابط را همراه با دو خروجی مستقل صدای خواننده و سازها ارائه می‌دهد. این گزینه از [Demucs](https://github.com/facebookresearch/demucs) استفاده می‌کند. نتیجه به میکس و کیفیت ورودی وابسته است.
+## نسخهٔ دسکتاپ و مدل‌ها
 
-### استفاده از UVR 6 در ویندوز
+بستهٔ Desktop شامل فایل‌های وب، کد پایتون و دو اجراکنندهٔ ویندوز است. Python 3.11 و مدل‌ها جدا نصب می‌شوند. برای Demucs از `desktop/Start-Pulse.cmd` و برای UVR 6 از `desktop/Start-UVR.cmd` استفاده کنید. [مراحل نصب، انتخاب مدل و رفع خطا](GUIDE.fa.md)
 
-1. [UVR 6](https://github.com/Anjok07/ultimatevocalremovergui/releases) و Python 3.11 را نصب کنید. در خود UVR یک مدل دوخروجی مخصوص آواز مثل Kim Vocal 2 یا UVR-MDX-NET Inst HQ 5 نصب کنید. مدل‌ها همراه PulseRemix منتشر نمی‌شوند.
-2. فایل `desktop/Start-UVR.cmd` را اجرا کنید. این مسیر نیازی به نصب جداگانهٔ PyTorch یا Demucs ندارد. اگر برنامه پیدا نشد، پوشهٔ UVR را به PATH اضافه کنید یا متغیر محیطی `PULSE_UVR_CLI` را روی مسیر کامل فایل `UVR_CLI.exe` بگذارید و دوباره اجرا کنید.
-3. در «حذف صدای خواننده» آهنگ را باز کنید. UVR 6 و مدل اصلی را انتخاب کنید. برای ترکیب با وزن برابر، مدل دوم متفاوتی انتخاب کنید. فقط مدل‌هایی مناسب‌اند که Vocals و Instrumental بسازند. در صورت مشکل کارت گرافیک «فقط CPU» را انتخاب کنید.
-4. «جداسازی کامل فایل» را بزنید. خروجی‌ها در میکسر آماده می‌شوند. صدای خواننده در ابتدا روی صفر است. برای اجرای تنظیم روی سازها «ریمیکس این میکس» را بزنید. قبل از تغییر آهنگ هر خروجی مورد نیاز را ذخیره کنید.
+## Quick start
 
-نسخهٔ وب به برنامه‌های ویندوز دسترسی ندارد. در بخش «میکس خروجی‌های UVR» فایل سازها و در صورت تمایل وکال را از همان جداسازی وارد کنید. اگر فایل اصلی در پخش‌کننده باز نیست، دانلود مستقیم میکسر WAV است. [راهنمای دستورهای UVR](https://github.com/Anjok07/ultimatevocalremovergui/blob/master/docs/COMMAND_LINE.md)
+Extract the Web archive and open `dist/index.html`. Drop an audio file or try the metronome. To preserve the recording, choose **تنظیم دوبارهٔ ملودی** and then **ریمیکس با حفظ اجرای اصلی**. Compare the original and processed audio, choose a format and press **ساخت و دانلود**. The [English guide](GUIDE.en.md) maps actions to Persian controls.
 
-### اجرای Demucs در ویندوز
+## Feature reference
 
-1. پایتون ۳٫۱۱ نسخهٔ ۶۴ بیتی با Python Launcher را نصب کنید. کل پروژه را از لینک بالا بگیرید و از حالت فشرده خارج کنید.
-2. فایل `desktop/Start-Pulse.cmd` را اجرا کنید. در اجرای اول وابستگی‌ها در یک محیط مجزا نصب می‌شوند. دانلود کتابخانه‌ها و مدل نیاز به اینترنت و فضای دیسک دارد.
-3. در صفحه‌ای که با آدرس محلی باز می‌شود، «حذف صدای خواننده» را انتخاب کنید. یک فایل را بارگذاری کنید و «جداسازی کامل فایل» را بزنید. مدل در اولین استفاده دانلود می‌شود. تا پایان پردازش پنجرهٔ اجرا را باز نگه دارید.
-4. با دکمه‌های «دانلود سازها» و «دانلود صدای خواننده» هر دو خروجی را ذخیره کنید. فرمت را در پخش‌کننده انتخاب کنید. دکمهٔ «ساخت و دانلود» بالای صفحه برای پردازش مرورگر است. جداسازی مدل روی کل ورودی اجرا می‌شود و به برش یا شدت کاهش مرورگر وابسته نیست.
+| Area | Included tools |
+|---|---|
+| Input and playback | File picker, drag and drop, replace track, metronome, waveform seeking, play, pause, stop, loop, Space shortcut and original/processed comparison |
+| Analysis | Duration, peak level, channels, decoded sample rate, estimated key and alternative, BPM and tempo variation, clickable eight-second segments, accent density and approximate style detection |
+| Duration editing | Automatic 3–5 minute range, fixed 3/4/5 minutes, middle repeats or cuts with crossfades, auditionable joins, alternative phrases when available and optional gain with up to 3 dB boost |
+| Timing | Trim in seconds, full song or strongest 16 beats, tap tempo, half/double/reset BPM, millisecond offset, variable tempo following and drum/chop protection |
+| Effects remix | Automatic settings, input-triggered drums, manual kick/snare/hi-hat sequencer with 16 steps in 4/4 or 12 in 6/8, shuffle, local settings save/recall and reset |
+| Six presets | Club House, Lo-Fi, Techno, Trap, Slow & Reverb, Speed Up |
+| Sound controls | Speed, drum level, bass, treble, echo, reverb, sidechain, rhythmic repeats, stereo width, saturation and fades |
+| Arrangement | Source-preserving bass accents, echo and stereo motion, melodic trance, melodic house and spectral replay, harmonic and sustained-note tracking, six tones, detail and melody controls, variation seed and section navigation |
+| Browser vocals | Adjustable stereo center reduction or adaptive filtering, preview and export of backing or removed signal |
+| Local separation | Demucs or UVR 6, two-output MDX-Net and VR Arc models, model rescan, two-model averaging, CPU option and individual stem downloads |
+| Stem mixer | Import UVR stems, adjust levels independently, preview, download or send a mix to the arranger |
+| Offline and export | On-device processing, built-in help, downloadable offline HTML, embedded font, MP3 at 192/320 kbps or WAV at 16/24 bits, fallback download link |
 
-سقف ورودی محلی ۱۸۰ مگابایت پس از تبدیل به WAV استریو ۱۶ بیت است. پردازش Demucs مستقل روی CPU اجرا می‌شود. برای خاتمه در پنجرهٔ اجرا Ctrl+C بزنید.
+MP3, WAV, FLAC, M4A and OGG decoding depends on the browser. Speed changes also affect pitch. Synthesized arrangements work best with steady instrumental music. Notes and genre estimates may be wrong. Mono audio uses adaptive reduction in the browser. Vocal removal can attenuate instruments or leave vocals behind.
 
-### اجرای دستی با Python 3.11
+### Desktop setup
+
+The Desktop archive includes the web app, Python source and Windows launchers. Install Python 3.11 separately. Run `desktop/Start-Pulse.cmd` for Demucs or `desktop/Start-UVR.cmd` for installed UVR 6 models. Initial dependencies or weights may require internet access. [Setup and troubleshooting](GUIDE.en.md)
+
+Manual Demucs setup on systems with Python 3.11 and compatible wheels:
 
 ```sh
 python3.11 -m venv desktop/.venv
@@ -44,39 +68,14 @@ desktop/.venv/bin/python -m pip install -r desktop/requirements.txt
 desktop/.venv/bin/python desktop/pulse.py
 ```
 
-## تست
+### Verification and credits
 
-از ریشهٔ مخزن با Node.js نسخهٔ ۱۸ یا جدیدتر و Python اجرا کنید.
+Run from a source checkout with Node.js 18+ and Python 3.11. Local adapter tests simulate the model executables. They do not measure real separation quality.
 
 ```sh
-node tests/faithful.cjs
-node tests/audio.cjs
-node tests/export.cjs
-node tests/composer.cjs
-python tests/desktop.py
-python tests/uvr.py
-node tests/mixer.cjs
+for test in tests/*.cjs; do node "$test" || exit 1; done
+python3 tests/desktop.py
+python3 tests/uvr.py
 ```
 
-آزمون‌های صوتی از سیگنال‌های مصنوعی استفاده می‌کنند. تست رابط محلی با یک جداکنندهٔ جایگزین اجرا می‌شود و کیفیت مدل واقعی را نمی‌سنجد.
-
-فونت Noto Sans Arabic با مجوز SIL Open Font License 1.1 در فایل HTML تعبیه شده است.
-
-
-## MP3 encoder
-
-MP3 encoding uses [LAME](https://lame.sourceforge.net/) via [lamejs 1.2.1](https://github.com/zhuker/lamejs) by Alex Zhukov. The replaceable, unmodified encoder is stored in the inert `lame-code` script in `dist/index.html`. Replace its contents with a compatible build to relink. See [notices](dist/licenses/LAME.txt), [LGPL](dist/licenses/LGPL-3) and [GPL](dist/licenses/GPL-3).
-
-## تنظیم دوبارهٔ ملودی
-
-در این بخش «ترنس ملودیک» و «هاوس ملودیک» برای ورودی بی‌کلام با ضرب منظم ۴/۴ طراحی شده‌اند. تحلیل طیفی روی شبکهٔ دولاچنگ انجام می‌شود. موتور فرکانس‌های غالب و خط بیس را تخمین می‌زند و با ساز مجازی، درام و افکت استریو در ده بخش می‌نوازد. در حالت خودکار زمان حدود سه دقیقه و نیم است. برای زمان ثابت تعداد میزان‌ها و تمپو کمی تغییر می‌کند. انتخاب «بازنوازی طیفی قبلی» روش قبلی را فعال می‌کند.
-
-پردازش محلی است و به Suno متصل نیست. آواز، سازهای واقعی و هم‌نوازی پیچیده دقیق بازسازی نمی‌شوند. در ورودی کوتاه جمله‌ها تکرار می‌شوند. برای آزمون موتور از `node tests/arrange.cjs` استفاده کنید.
-
-### دنبال کردن ملودی
-
-در اجراهای ترنس و هاوس، موتور با بررسی هارمونیک‌ها و میزان تکرار ساز همراه چند نت محتمل را در هر گام زمانی مقایسه می‌کند. انتخاب مسیر پیوسته بین این نت‌ها، پرش ناگهانی به هارمونیک بالاتر را کمتر می‌کند. نت‌های کشیده با لرزش ملایم اجرا می‌شوند. این روش برای تخمین ملودی است و فایل سازها را از هم جدا نمی‌کند. آزمون `node tests/melody.cjs` ورودی مصنوعی با ملودی معلوم، همراهی تکراری، سکوت و پرش واقعی یک اکتاو را بررسی می‌کند.
-
-## ریمیکس با حفظ اجرای اصلی
-
-گزینهٔ پیش‌فرض در «تنظیم دوبارهٔ ملودی» صدای ضبط را نگه می‌دارد. ضرب‌های بیس موجود را تقویت می‌کند و اکو و پهنای استریو را در طول قطعه تغییر می‌دهد. در حالت خودکار فایل‌های ۳ تا ۵ دقیقه‌ای بدون جابه‌جایی بخش‌ها پخش می‌شوند. برای زمان‌های دیگر از همان اتصال‌های نرم نسخهٔ بهینه استفاده می‌شود. برای مقایسه بین اصل و ریمیکس هنگام پخش جابه‌جا شوید. آزمون این مسیر با `node tests/source.cjs` اجرا می‌شود.
+Embedded Noto Sans Arabic uses SIL OFL 1.1. The replaceable lamejs 1.2.1 encoder uses [LAME](https://lame.sourceforge.net/) and [LGPL-3.0](dist/licenses/LGPL-3). See [encoder notices](dist/licenses/LAME.txt) and [source](https://github.com/zhuker/lamejs). Optional integrations include [Demucs](https://github.com/facebookresearch/demucs) and [UVR 6](https://github.com/Anjok07/ultimatevocalremovergui/releases). Model weights are distributed separately.

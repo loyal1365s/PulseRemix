@@ -1,0 +1,40 @@
+name: Publish PulseRemix v1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v1.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: pulse-release-v1
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test audio and local adapters
+        run: |
+          for test in tests/*.cjs; do node "$test"; done
+          python3 tests/desktop.py
+          python3 tests/uvr.py
+      - name: Package and verify
+        run: |
+          git archive --format=zip --prefix=PulseRemix-Web/ -o PulseRemix-Web-v1.0.0.zip HEAD dist README.md GUIDE.fa.md GUIDE.en.md
+          git archive --format=zip --prefix=PulseRemix-Desktop/ -o PulseRemix-Desktop-v1.0.0.zip HEAD dist desktop README.md GUIDE.fa.md GUIDE.en.md
+          for file in PulseRemix-*.zip; do unzip -t "$file"; done
+          sha256sum PulseRemix-*.zip > SHA256SUMS.txt
+      - name: Publish only if this version is unused
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1 || gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v1.0.0" >/dev/null 2>&1; then
+            echo "Version already exists. Leaving it unchanged."
+            exit 0
+          fi
+          gh release create v1.0.0 --target "$GITHUB_SHA" --title "PulseRemix v1.0.0" --notes-file RELEASE.md PulseRemix-*.zip SHA256SUMS.txt
